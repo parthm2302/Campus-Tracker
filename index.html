@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Survival Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Campus Survival Tracker</h1></header>
+  <nav>
+    <button data-tab="attendance">Attendance</button>
+    <button data-tab="mess">Mess split</button>
+    <button data-tab="fares">Fares</button>
+  </nav>
+  <main>
+    <section id="attendance">
+      <form id="subjectForm">
+        <input name="subject" placeholder="Subject name" required>
+        <input name="present" type="number" min="0" placeholder="Attended so far" required>
+        <input name="total" type="number" min="0" placeholder="Held so far" required>
+        <button>Add subject</button>
+      </form>
+      <ul id="subjectList"></ul>
+    </section>
+
+    <section id="mess">
+      <form id="billForm">
+        <input name="title" placeholder="What was it for?" required>
+        <input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount (₹)" required>
+        <input name="payer" placeholder="Who paid?" required>
+        <input name="people" placeholder="Split between (Asha, Ravi, Me)" required>
+        <button>Add bill</button>
+      </form>
+      <h2>Who owes whom</h2>
+      <ul id="settleList"></ul>
+      <h2>Bills</h2>
+      <ul id="billList"></ul>
+    </section>
+
+    <section id="fares">
+      <form id="fareForm">
+        <input name="date" type="date" required>
+        <select name="mode"><option>Auto</option><option>Bus</option><option>Train</option><option>Cab</option></select>
+        <input name="route" placeholder="Route (Hostel to station)" required>
+        <input name="amount" type="number" min="0" step="0.01" placeholder="Fare (₹)" required>
+        <button>Add fare</button>
+      </form>
+      <h2 id="fareTotal"></h2>
+      <ul id="fareList"></ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
